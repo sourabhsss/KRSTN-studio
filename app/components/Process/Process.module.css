@@ -1,0 +1,163 @@
+.section {
+  padding: clamp(5rem, 12vw, 10rem) clamp(1.5rem, 5vw, 5rem);
+  background: var(--bg-surface);
+  position: relative;
+  overflow: hidden;
+}
+
+.section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--border-subtle);
+}
+
+.inner {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.header {
+  margin-bottom: clamp(3rem, 6vw, 5rem);
+}
+
+.label {
+  font-family: var(--font-heading);
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.label::before {
+  content: '';
+  display: inline-block;
+  width: 24px;
+  height: 1px;
+  background: var(--text-secondary);
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+}
+
+@media (min-width: 768px) {
+  .steps {
+    grid-template-columns: repeat(4, 1fr);
+    position: relative;
+  }
+}
+
+.connectorLine {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .connectorLine {
+    display: block;
+    position: absolute;
+    top: calc(2rem + 3.5px); /* centre of .stepDot (top:2rem, height:7px) */
+    left: calc(2rem + 3.5px); /* centre of dot in first column */
+    right: calc(25% - 2rem - 3.5px); /* centre of dot in last column (col starts at 75%) */
+    height: 1px;
+    z-index: 0;
+  }
+
+  .connectorPath {
+    stroke-dashoffset: 1000;
+    stroke-dasharray: 1000;
+    transition: stroke-dashoffset 1.5s ease;
+  }
+
+  .connectorPath.animated {
+    stroke-dashoffset: 0;
+  }
+}
+
+.step {
+  padding: 2rem 0;
+  position: relative;
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.7s ease, transform 0.7s var(--ease-out-expo);
+  border-top: 1px solid var(--border-subtle);
+}
+
+@media (min-width: 768px) {
+  .step {
+    padding: 0 2rem;
+    border-top: none;
+    padding-top: 5rem;
+    position: relative; /* containing block for .stepDot so it positions within its own column */
+  }
+}
+
+.step.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.stepNum {
+  font-family: var(--font-heading);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 300;
+  letter-spacing: -0.03em;
+  color: rgba(240, 240, 238, 0.08);
+  line-height: 1;
+  margin-bottom: 1.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+.stepDot {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .stepDot {
+    display: block;
+    position: absolute;
+    top: 2rem;
+    left: 2rem;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--border-subtle);
+    border: 1px solid rgba(240, 240, 238, 0.1);
+    z-index: 1;
+    transform: translateX(-3px);
+    transition: background 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+  }
+
+  .step.visible .stepDot {
+    background: var(--accent-glow);
+    border-color: var(--accent-glow);
+    box-shadow: 0 0 12px rgba(68, 102, 255, 0.5);
+  }
+}
+
+.stepTitle {
+  font-family: var(--font-heading);
+  font-size: 1.125rem;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+  margin-bottom: 0.75rem;
+}
+
+.stepDesc {
+  font-size: 0.875rem;
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  max-width: 26ch;
+}

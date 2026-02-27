@@ -1,0 +1,225 @@
+/* ─── Section ─────────────────────────────────────────────────── */
+.section {
+  background: var(--bg-surface);
+  position: relative;
+  overflow: hidden;
+}
+
+.section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--border-subtle);
+}
+
+/* ─── Marquee strip ───────────────────────────────────────────── */
+.marqueeStrip {
+  width: 100%;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 0.875rem 0;
+  position: relative;
+}
+
+/* Fade edges */
+.marqueeStrip::before,
+.marqueeStrip::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 6rem;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.marqueeStrip::before {
+  left: 0;
+  background: linear-gradient(to right, var(--bg-surface), transparent);
+}
+
+.marqueeStrip::after {
+  right: 0;
+  background: linear-gradient(to left, var(--bg-surface), transparent);
+}
+
+.marqueeInner {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 28s linear infinite;
+  will-change: transform;
+  gap: 0;
+}
+
+@keyframes marqueeScroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+.awardItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 0 1.5rem;
+  font-family: var(--font-heading);
+  font-size: 0.5625rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(240, 240, 238, 0.25);
+  white-space: nowrap;
+}
+
+.awardDot {
+  font-size: 0.4rem;
+  color: var(--accent-glow);
+  opacity: 0.6;
+}
+
+/* ─── Inner padding ───────────────────────────────────────────── */
+.inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: clamp(4rem, 10vw, 8rem) clamp(1.5rem, 5vw, 5rem) clamp(5rem, 12vw, 10rem);
+}
+
+.label {
+  font-family: var(--font-heading);
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 4rem;
+}
+
+.label::before {
+  content: '';
+  display: inline-block;
+  width: 24px;
+  height: 1px;
+  background: var(--text-secondary);
+  flex-shrink: 0;
+}
+
+/* ─── Featured quote ──────────────────────────────────────────── */
+.featuredQuote {
+  position: relative;
+  margin: 0 0 5rem;
+  padding-left: 0;
+  clip-path: inset(0 0 100% 0); /* GSAP reveals */
+}
+
+.quoteMark {
+  font-family: var(--font-heading);
+  font-size: clamp(5rem, 12vw, 11rem);
+  font-weight: 700;
+  line-height: 0.8;
+  color: var(--accent-glow);
+  opacity: 0.18;
+  display: block;
+  margin-bottom: -1rem;
+  letter-spacing: -0.04em;
+}
+
+.featuredText {
+  font-family: var(--font-heading);
+  font-size: clamp(1.375rem, 3.5vw, 3rem);
+  font-weight: 300;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+  color: var(--text-primary);
+  max-width: 26ch;
+  margin-bottom: 2.5rem;
+}
+
+.featuredAuthor {
+  display: flex;
+  align-items: baseline;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.authorName {
+  font-family: var(--font-heading);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--text-primary);
+}
+
+.authorMeta {
+  font-size: 0.8125rem;
+  font-weight: 300;
+  letter-spacing: 0.03em;
+  color: var(--text-secondary);
+}
+
+/* ─── Quote cards ─────────────────────────────────────────────── */
+.cardsGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+}
+
+@media (min-width: 768px) {
+  .cardsGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.quoteCard {
+  padding: 2.5rem 0;
+  border-top: 1px solid var(--border-subtle);
+  position: relative;
+  clip-path: inset(0 0 100% 0); /* GSAP reveals */
+  transition: background 0.35s ease;
+}
+
+@media (min-width: 768px) {
+  .quoteCard:nth-child(odd) {
+    padding-right: 4rem;
+    border-right: 1px solid var(--border-subtle);
+  }
+
+  .quoteCard:nth-child(even) {
+    padding-left: 4rem;
+  }
+}
+
+/* Glow on hover */
+.quoteCard::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: linear-gradient(90deg, var(--accent-glow), transparent);
+  transition: width 0.5s var(--ease-out-expo);
+}
+
+.quoteCard:hover::before {
+  width: 60%;
+}
+
+.cardText {
+  font-size: clamp(0.9375rem, 1.6vw, 1.125rem);
+  font-weight: 300;
+  font-style: italic;
+  line-height: 1.75;
+  color: rgba(240, 240, 238, 0.7);
+  margin-bottom: 1.75rem;
+}
+
+.cardAuthor {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}

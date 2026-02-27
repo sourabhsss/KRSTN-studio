@@ -1,0 +1,168 @@
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.75rem 2.5rem;
+  transition: background 0.5s ease, backdrop-filter 0.5s ease, border-bottom 0.5s ease;
+}
+
+.nav.scrolled {
+  background: rgba(13, 13, 16, 0.75);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.logo {
+  font-family: var(--font-heading);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: var(--text-primary);
+  text-transform: uppercase;
+}
+
+.logoSub {
+  display: block;
+  font-size: 0.5625rem;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  color: var(--text-secondary);
+  margin-top: 0.125rem;
+}
+
+.navRight {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.audioBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--border-subtle);
+  background: transparent;
+  color: var(--text-secondary);
+  transition: color 0.3s ease, border-color 0.3s ease, opacity 0.3s ease;
+  opacity: 0.6;
+}
+
+.audioBtn:hover {
+  color: var(--text-primary);
+  border-color: rgba(255, 255, 255, 0.2);
+  opacity: 1;
+}
+
+.menuBtn {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 0.5rem;
+  background: none;
+  border: none;
+  align-items: flex-end;
+}
+
+.menuLine {
+  height: 1px;
+  background: var(--text-primary);
+  transition: width 0.3s var(--ease-out-expo), opacity 0.3s ease, transform 0.3s var(--ease-out-expo);
+}
+
+.menuLine:nth-child(1) { width: 24px; }
+.menuLine:nth-child(2) { width: 16px; }
+.menuLine:nth-child(3) { width: 20px; }
+
+.menuBtn:hover .menuLine:nth-child(1) { width: 20px; }
+.menuBtn:hover .menuLine:nth-child(2) { width: 24px; }
+.menuBtn:hover .menuLine:nth-child(3) { width: 16px; }
+
+.menuBtn.open .menuLine:nth-child(1) {
+  width: 24px;
+  transform: translateY(6px) rotate(45deg);
+}
+.menuBtn.open .menuLine:nth-child(2) {
+  opacity: 0;
+  width: 0;
+}
+.menuBtn.open .menuLine:nth-child(3) {
+  width: 24px;
+  transform: translateY(-6px) rotate(-45deg);
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: var(--bg-overlay);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 2.5rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+
+.overlay.open {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.navLinks {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.navLinks li {
+  overflow: hidden;
+}
+
+.navLink {
+  font-family: var(--font-heading);
+  font-size: clamp(2.5rem, 7vw, 5.5rem);
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  display: inline-block;
+  transition: color 0.3s ease;
+  transform: translateY(100%);
+  opacity: 0;
+}
+
+.overlay.open .navLink {
+  transform: translateY(0);
+  opacity: 1;
+  transition: transform 0.7s var(--ease-out-expo), opacity 0.5s ease;
+}
+
+.overlay.open .navLinks li:nth-child(1) .navLink { transition-delay: 0.05s; }
+.overlay.open .navLinks li:nth-child(2) .navLink { transition-delay: 0.1s; }
+.overlay.open .navLinks li:nth-child(3) .navLink { transition-delay: 0.15s; }
+.overlay.open .navLinks li:nth-child(4) .navLink { transition-delay: 0.2s; }
+
+.navLink:hover {
+  color: var(--text-secondary);
+}
+
+.navMeta {
+  margin-top: 4rem;
+  display: flex;
+  gap: 2rem;
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
